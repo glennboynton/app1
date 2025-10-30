@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Task Tracker{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <!-- Hero Section -->
+        <div class="jumbotron bg-light p-5 rounded mb-4">
+            <h1 class="display-4">Welcome to Task Tracker</h1>
+            <p class="lead">Manage your tasks efficiently with dependency tracking and progress monitoring.</p>
+            <hr class="my-4">
+            <p>Track tasks with prerequisites, corequisites, and dependent relationships. Stay organized and productive.</p>
+            <div class="mt-4">
+                <a class="btn btn-primary btn-lg me-2" href="{{ url_for('auth.register') }}" role="button">
+                    <i class="bi bi-person-plus"></i> Get Started
+                </a>
+                <a class="btn btn-outline-primary btn-lg" href="{{ url_for('auth.login') }}" role="button">
+                    <i class="bi bi-box-arrow-in-right"></i> Login
+                </a>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-list-check display-4 text-primary mb-3"></i>
+                        <h5 class="card-title">Task Management</h5>
+                        <p class="card-text">Create, update, and track tasks with status, priority, and due dates.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-diagram-3 display-4 text-primary mb-3"></i>
+                        <h5 class="card-title">Dependency Tracking</h5>
+                        <p class="card-text">Manage task dependencies including prerequisites and corequisites.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-shield-lock display-4 text-primary mb-3"></i>
+                        <h5 class="card-title">Secure Access</h5>
+                        <p class="card-text">Password encryption, secure sessions, and automatic timeout protection.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

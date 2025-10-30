@@ -1,0 +1,90 @@
+<!-- File: task_tracker_app/app/templates/tasks/dependencies.html -->
+{% extends "base.html" %}
+
+{% block title %}Manage Dependencies - Task Tracker{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2>
+                <i class="bi bi-diagram-2"></i> Manage Dependencies
+                <small class="text-muted">for "{{ task.title }}"</small>
+            </h2>
+            <a href="{{ url_for('tasks.view_task', task_id=task.id) }}" class="btn btn-outline-primary">
+                <i class="bi bi-arrow-left"></i> Back to Task
+            </a>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+                    <div class="row align-items-end">
+                        <div class="col-md-5 mb-3">
+                            <label for="prerequisite_task_id" class="form-label">Add Prerequisite Task</label>
+                            {{ form.prerequisite_task_id(class="form-select") }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="dependency_type" class="form-label">Dependency Type</label>
+                            {{ form.dependency_type(class="form-select") }}
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <button type="submit" class="btn btn-success w-100">
+                                <i class="bi bi-plus-circle"></i> Add Dependency
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                {% if form.errors %}
+                    <div class="alert alert-danger">
+                    {% for field, errors in form.errors.items() %}
+                        {{ field }}: {{ errors|join(', ') }}
+                    {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <h5>Current Prerequisites</h5>
+                {% if current_dependencies %}
+                    <ul class="list-group">
+                    {% for dep in current_dependencies %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <a href="{{ url_for('tasks.view_task', task_id=dep.prerequisite_task_id) }}">
+                                {{ dep.prerequisite_task.title }}
+                            </a>
+                            <form method="POST" action="{{ url_for('tasks.delete_dependency', dependency_id=dep.id) }}"
+                                  style="display: inline;" onsubmit="return confirm('Remove this prerequisite?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-x-circle"></i>
+                                </button>
+                            </form>
+                        </li>
+                    {% endfor %}
+                    </ul>
+                {% else %}
+                    <div class="text-muted">No prerequisites for this task.</div>
+                {% endif %}
+            </div>
+            
+            <div class="col-md-6">
+                <h5>Dependent Tasks</h5>
+                {% if dependents %}
+                    <ul class="list-group">
+                    {% for dep in dependents %}
+                        <li class="list-group-item">
+                            <a href="{{ url_for('tasks.view_task', task_id=dep.id) }}">{{ dep.title }}</a>
+                        </li>
+                    {% endfor %}
+                    </ul>
+                {% else %}
+                    <div class="text-muted">No other tasks are blocked by this task.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
